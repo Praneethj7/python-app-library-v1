@@ -9,7 +9,7 @@ services:
     networks:
       - my-network
 
-  auth:
+  auth_service:
     image: praneethr249/python-build:auth
     deploy:
      replicas: 1
@@ -20,7 +20,7 @@ services:
     networks:
       - my-network
 
-  book:
+  book_service:
     image: praneethr249/python-build:book
     deploy:
      replicas: 1
@@ -31,7 +31,7 @@ services:
     networks:
       - my-network
 
-  borrow:
+  borrow_service:
     image: praneethr249/python-build:borrow
     deploy:
      replicas: 1
