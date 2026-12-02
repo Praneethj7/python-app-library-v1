@@ -52,6 +52,8 @@ services:
       - auth_service
       - book_service
       - borrow_service
+    networks:
+      - my-network
 
 
 networks:
