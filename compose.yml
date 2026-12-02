@@ -1,0 +1,60 @@
+---
+services:
+  db:
+    image: praneethr249/python-build:databse
+    deploy:
+     replicas: 1
+    ports :
+    - "33006 : 3306"
+    networks:
+      - my-network
+
+  auth:
+    image: praneethr249/python-build:auth
+    deploy:
+     replicas: 1
+    ports :
+    - "5001 : 5001"
+    depends_on:
+      - db
+    networks:
+      - my-network
+
+  book:
+    image: praneethr249/python-build:book
+    deploy:
+     replicas: 1
+    ports :
+    - "5002 : 5002"
+    depends_on:
+      - db
+    networks:
+      - my-network
+
+  borrow:
+    image: praneethr249/python-build:borrow
+    deploy:
+     replicas: 1
+    ports :
+    - "5003 : 5003"
+    depends_on:
+      - db
+    networks:
+      - my-network
+
+  frontend:
+    image: praneethr249/python-build:frontend
+    deploy:
+     replicas: 1
+    ports :
+    - "5000 : 5000"
+    depends_on:
+      - auth
+      - book
+      - borrow
+
+
+networks:
+  my-network:
+    driver: overlay
+
