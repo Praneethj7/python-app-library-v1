@@ -1,7 +1,7 @@
 ---
 services:
   db:
-    image: praneethr249/python-build:databse
+    image: praneethr249/python2:database
     deploy:
      replicas: 1
     ports :
@@ -10,7 +10,7 @@ services:
       - my-network
 
   auth_service:
-    image: praneethr249/python-build:auth
+    image: praneethr249/python2:auth
     deploy:
      replicas: 1
     ports :
@@ -21,7 +21,7 @@ services:
       - my-network
 
   book_service:
-    image: praneethr249/python-build:book
+    image: praneethr249/python2:book
     deploy:
      replicas: 1
     ports :
@@ -32,7 +32,7 @@ services:
       - my-network
 
   borrow_service:
-    image: praneethr249/python-build:borrow
+    image: praneethr249/python2:borrow
     deploy:
      replicas: 1
     ports :
@@ -43,7 +43,7 @@ services:
       - my-network
 
   frontend:
-    image: praneethr249/python-build:frontend
+    image: praneethr249/python2:frontend
     deploy:
      replicas: 1
     ports :
